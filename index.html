@@ -72,7 +72,7 @@ async function open_() {
     const r = await fetch(DB + '/ywstats-' + h + '.json');
     data = await r.json();
   } catch (e) { /* fall through */ }
-  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+  if (!data || typeof data !== 'object' || Array.isArray(data) || data.error) {
     $('err').textContent = 'Wrong passphrase or no data yet.';
     return;
   }
